@@ -77,7 +77,7 @@
     "@vitest/browser": "4.1.12",
     "@vitest/browser-playwright": "4.1.12",
     "@vitest/coverage-v8": "4.1.12",
-    "dependency-cruiser": "^17.4.3",
+    "dependency-cruiser": "^18.9.0",
     "drizzle-kit": "^0.31.11",
     "folderslint": "^1.2.0",
     "husky": "^9.1.7",
