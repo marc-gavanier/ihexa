@@ -2,17 +2,16 @@ import { withLogger as createWithLogger } from '@arckit/nextjs/telemetry';
 import { getIdentity, getScope, getTrace } from '@arckit/telemetry/context';
 import { createPinoLogger } from '@arckit/telemetry/logger';
 import pino from 'pino';
+import pretty from 'pino-pretty';
 
-const transport = pino.transport({
-  targets: [
-    { target: 'pino/file', level: 'trace', options: { destination: '.logs/app.jsonl', mkdir: true } },
-    { target: 'pino-pretty', level: 'trace', options: { colorize: true } }
-  ]
-});
+const destination = pino.multistream([
+  { level: 'trace', stream: pino.destination({ dest: '.logs/app.jsonl', mkdir: true }) },
+  { level: 'trace', stream: pretty({ colorize: true }) }
+]);
 
 export const logger = createPinoLogger({
   options: { level: 'trace' },
-  destination: transport,
+  destination,
   getScope,
   getIdentity,
   getTrace
