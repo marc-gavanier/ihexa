@@ -1,6 +1,6 @@
 import assert from 'node:assert';
 import type { Filtered } from '@arckit/resultset';
-import { Page, PageSize, type Paginated } from '@arckit/resultset';
+import { Page, PageSize, type Paginated, Search } from '@arckit/resultset';
 import type { DataTable } from '@cucumber/cucumber';
 import { Then, When } from '@cucumber/cucumber';
 import { listClients } from '@/features/client/abilities/list-clients/implementations';
@@ -11,7 +11,7 @@ let result: Filtered<Paginated<Client>> = {
   totalItems: 0,
   currentPage: Page(1),
   pageSize: PageSize(10),
-  search: ''
+  search: Search('')
 };
 
 type ClientOutputRow = { id: string };
@@ -63,7 +63,7 @@ Then(/^the total items count should be (\d+)$/, (count: string) => {
 });
 
 When(/^I search for clients with "([^"]*)"$/, async (query: string) => {
-  result = await listClients({ search: query });
+  result = await listClients({ search: Search(query) });
 });
 
 Then(/^I should find no clients$/, () => {
