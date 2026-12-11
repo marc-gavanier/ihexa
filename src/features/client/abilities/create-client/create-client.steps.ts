@@ -2,9 +2,9 @@ import assert from 'node:assert';
 import { assertMatchesDataTable } from '@arckit/cucumber';
 import type { DataTable } from '@cucumber/cucumber';
 import { Given, Then, When } from '@cucumber/cucumber';
-import { Either } from 'effect';
+import { Either, Schema } from 'effect';
 import { setSearchResults } from '@/configuration/cucumber/company-search-results';
-import type { Client } from '@/features/client/domain';
+import { type Client, FormeJuridique } from '@/features/client/domain';
 import {
   B2BClientToCreate,
   B2CClientToCreate,
@@ -106,7 +106,7 @@ When(/^I create a B2B client from this company$/, async () => {
   const clientToCreate = B2BClientToCreate({
     id: crypto.randomUUID(),
     denominationSociale: currentCompany.companyName,
-    formeJuridique: currentCompany.legalForm,
+    formeJuridique: Schema.decodeUnknownSync(FormeJuridique)(currentCompany.legalForm),
     siret: currentCompany.siret,
     address: { street: currentCompany.street, city: currentCompany.city, zipcode: currentCompany.zipcode }
   });
@@ -126,7 +126,7 @@ When(/^I create a B2B client from this company with$/, async (dataTable: DataTab
   const clientToCreate = B2BClientToCreate({
     id: crypto.randomUUID(),
     denominationSociale: currentCompany.companyName,
-    formeJuridique: currentCompany.legalForm,
+    formeJuridique: Schema.decodeUnknownSync(FormeJuridique)(currentCompany.legalForm),
     siret: currentCompany.siret,
     address: { street: currentCompany.street, city: currentCompany.city, zipcode: currentCompany.zipcode },
     ...(data['email'] != null ? { email: data['email'] } : {}),

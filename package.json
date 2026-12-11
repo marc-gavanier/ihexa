@@ -22,6 +22,7 @@
     "test:e2e": "playwright test",
     "lint:code:fix": "pnpm exec biome check --write",
     "lint:code:ci": "pnpm exec biome ci",
+    "lint:types": "next typegen && tsc --noEmit",
     "lint:commit": "commitlint --from origin/main",
     "db:generate": "drizzle-kit generate --config src/configuration/drizzle/config.ts",
     "db:migrate": "drizzle-kit migrate --config src/configuration/drizzle/config.ts",
