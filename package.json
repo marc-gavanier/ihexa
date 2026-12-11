@@ -117,7 +117,7 @@
     "@tanstack/react-form": "^1.33.6",
     "clsx": "^2.1.1",
     "daisyui": "^5.8.3",
-    "dotenv": "^17.4.2",
+    "dotenv": "^18.0.10",
     "downshift": "^9.5.0",
     "drizzle-orm": "^0.45.4",
     "effect": "^3.22.5",
